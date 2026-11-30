@@ -48,7 +48,15 @@ export async function loader({request}: Route.LoaderArgs) {
   const token = inPreviewFrame ? await checkPreviewToken() : null
   const tokenStatus = token && !token.ok ? ({ok: false, reason: token.reason} as const) : null
 
-  return data({preview, inPreviewFrame, tokenStatus}, headers ? {headers} : undefined)
+  // Google Tag Manager container, from Netlify's environment variables. It is
+  // read at request time, so it can be set or changed without touching code.
+  // Validated so nothing but a real container ID ever reaches the inline script,
+  // and left off inside the Studio's preview iframe so editing the site doesn't
+  // count as visits.
+  const gtmRaw = process.env.GTM_ID?.trim().toUpperCase()
+  const gtmId = !inPreviewFrame && gtmRaw && /^GTM-[A-Z0-9]+$/.test(gtmRaw) ? gtmRaw : null
+
+  return data({preview, inPreviewFrame, tokenStatus, gtmId}, headers ? {headers} : undefined)
 }
 
 export const links: Route.LinksFunction = () => [
@@ -72,11 +80,19 @@ export const links: Route.LinksFunction = () => [
   {rel: 'manifest', href: '/site.webmanifest'},
 ]
 
+/** The standard GTM loader, as Google issues it, with the container ID swapped in. */
+function gtmSnippet(id: string) {
+  return `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`
+}
+
 export function Layout({children}: {children: React.ReactNode}) {
   const data = useRouteLoaderData<typeof loader>('root')
+  const gtmId = data?.gtmId
   return (
     <html lang="en-GB">
       <head>
+        {/* As high in <head> as possible, per Google's instructions. */}
+        {gtmId ? <script dangerouslySetInnerHTML={{__html: gtmSnippet(gtmId)}} /> : null}
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Tints the browser chrome on Android and iOS Safari to match the
@@ -92,6 +108,17 @@ export function Layout({children}: {children: React.ReactNode}) {
         />
       </head>
       <body data-preview={data?.preview ? 'true' : undefined}>
+        {gtmId ? (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{display: 'none', visibility: 'hidden'}}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        ) : null}
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-input focus:bg-lake focus:px-4 focus:py-2 focus:text-cream"
