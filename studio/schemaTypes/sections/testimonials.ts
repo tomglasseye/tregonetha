@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {CommentIcon} from '@sanity/icons/Comment'
 
 /**
@@ -51,6 +52,7 @@ export const testimonials = defineType({
       },
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', mode: 'mode', limit: 'limit', selected: 'selected'},

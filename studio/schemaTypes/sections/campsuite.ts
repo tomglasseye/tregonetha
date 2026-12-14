@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 
 /**
@@ -66,6 +67,7 @@ export const campsuite = defineType({
       validation: (r) => r.max(2),
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', layout: 'layout', calendars: 'calendars'},

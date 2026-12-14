@@ -50,6 +50,8 @@ export type Address = {
 
 export type SiteSettings = {
   businessName?: string
+  /** Site-wide "hide from search engines" switch. */
+  noIndexSite?: boolean
   tagline?: string
   companyNumber?: string
   phone?: string
@@ -104,6 +106,8 @@ export type Testimonial = {
 export type BaseSection = {
   _key: string
   _type: string
+  /** Switched off in the page builder. The query drops these already. */
+  disabled?: boolean
   appearance?: Appearance
   heading?: string
   eyebrow?: string
@@ -122,6 +126,8 @@ export type PageDoc = {
   isHomepage?: boolean | null
   sections?: Section[] | null
   seo?: Seo
+  /** "Hide this page from search engines", or the older box inside SEO. */
+  noIndex?: boolean
   /** What the page describes, for structured data. Set under SEO in Studio. */
   schemaType?: 'BarOrPub' | 'EventVenue' | null
 }

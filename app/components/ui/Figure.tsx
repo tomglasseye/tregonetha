@@ -68,7 +68,10 @@ export function Figure({
           className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
             loaded ? 'opacity-0' : 'opacity-100'
           }`}
-          style={{backgroundImage: `url(${props.lqip})`}}
+          style={{
+            backgroundImage: `url(${props.lqip})`,
+            ...(props.objectPosition ? {backgroundPosition: props.objectPosition} : {}),
+          }}
         />
       ) : null}
 
@@ -90,6 +93,8 @@ export function Figure({
           if (node?.complete) setLoaded(true)
         }}
         data-loaded={loaded ? 'true' : undefined}
+        // Keeps the Studio hotspot in view when CSS, not the CDN, does the crop.
+        style={props.objectPosition ? {objectPosition: props.objectPosition} : undefined}
         className={`relative h-full w-full object-cover ${
           priority ? '' : 'u-img-fade'
         } ${imgClassName}`}

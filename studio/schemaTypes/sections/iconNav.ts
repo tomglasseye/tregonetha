@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 
 /** Keep in step with ICON_NAMES in app/components/ui/LineIcon.tsx. */
@@ -47,6 +48,7 @@ export const iconNav = defineType({
       ],
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {items: 'items'},

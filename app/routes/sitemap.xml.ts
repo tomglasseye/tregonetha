@@ -1,13 +1,18 @@
 import {publicClient} from '~/sanity/loader.server'
 import {siteUrl} from '~/siteUrl.server'
+import {isSiteHidden} from '~/lib/siteHidden.server'
 
 type Entry = {slug: string; isHomepage?: boolean; updatedAt: string; noIndex?: boolean}
 
-/** Only published, indexable pages. seo.noIndex keeps a page out. */
+/**
+ * Only published, indexable pages. The page's "Hide this page from search
+ * engines" toggle (or the older one inside SEO) keeps it out.
+ */
 const SITEMAP_QUERY = /* groq */ `
   *[_type == "page"
     && defined(slug.current)
     && !(_id in path("drafts.**"))
+    && noIndex != true
     && seo.noIndex != true
   ]{
     "slug": slug.current,
@@ -18,7 +23,8 @@ const SITEMAP_QUERY = /* groq */ `
 
 export async function loader({request}: {request: Request}) {
   const origin = siteUrl(request)
-  const pages = await publicClient.fetch<Entry[]>(SITEMAP_QUERY)
+  // The whole site hidden in Site settings: an empty, valid sitemap.
+  const pages = (await isSiteHidden()) ? [] : await publicClient.fetch<Entry[]>(SITEMAP_QUERY)
 
   const urls = pages.map((page) => {
     // The homepage is "/" rather than "", so <loc> matches its canonical URL.

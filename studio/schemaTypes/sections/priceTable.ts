@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ThListIcon} from '@sanity/icons/ThList'
 
 /**
@@ -81,6 +82,7 @@ export const priceTable = defineType({
     }),
     defineField({name: 'buttons', type: 'array', of: [{type: 'cta'}], validation: (r) => r.max(2)}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', tables: 'tables'},

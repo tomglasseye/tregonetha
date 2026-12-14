@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {BlockquoteIcon} from '@sanity/icons/Blockquote'
 
 /**
@@ -28,6 +29,7 @@ export const statement = defineType({
     }),
     defineField({name: 'buttons', type: 'array', of: [{type: 'cta'}], validation: (r) => r.max(1)}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {blocks: 'statement'},

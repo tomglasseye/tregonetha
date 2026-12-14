@@ -1,5 +1,6 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {DocumentIcon} from '@sanity/icons/Document'
+import {SectionItem} from '../../components/SectionItem'
 
 /** Every section type is allowed on every page. Order and mix are the editor's call. */
 export const SECTION_TYPES = [
@@ -60,7 +61,10 @@ export const page = defineType({
       title: 'Page sections',
       type: 'array',
       group: 'content',
+      description: 'Use the switch on a section to hide it from the site without deleting it.',
       of: SECTION_TYPES.map((type) => defineArrayMember({type})),
+      // Each row gets an on/off switch; see components/SectionItem.tsx.
+      components: {item: SectionItem},
       options: {insertMenu: {filter: true, groups: [
         {name: 'lead', title: 'Lead', of: ['hero', 'imageBanner', 'statement']},
         {name: 'body', title: 'Body', of: ['iconNav', 'serviceCards', 'richText', 'textWithImage', 'featureList', 'faq']},
@@ -86,12 +90,32 @@ export const page = defineType({
         layout: 'radio',
       },
     }),
+    // Last on purpose, and on both tabs, so it sits at the foot of the page
+    // being edited rather than tucked inside the collapsed SEO box.
+    defineField({
+      name: 'noIndex',
+      title: 'Hide this page from search engines',
+      type: 'boolean',
+      group: ['content', 'seo'],
+      initialValue: false,
+      description:
+        'Adds a noindex tag and drops the page from the sitemap. The page still works for anyone with the link. Use for test pages and anything not ready to be found.',
+    }),
   ],
   preview: {
-    select: {title: 'title', slug: 'slug.current', home: 'isHomepage', sections: 'sections'},
-    prepare: ({title, slug, home, sections}) => ({
+    select: {
+      title: 'title',
+      slug: 'slug.current',
+      home: 'isHomepage',
+      sections: 'sections',
+      noIndex: 'noIndex',
+      legacyNoIndex: 'seo.noIndex',
+    },
+    prepare: ({title, slug, home, sections, noIndex, legacyNoIndex}) => ({
       title: home ? `${title} (homepage)` : title,
-      subtitle: `/${slug ?? ''} — ${sections?.length ?? 0} section(s)`,
+      subtitle: `/${slug ?? ''} — ${sections?.length ?? 0} section(s)${
+        noIndex || legacyNoIndex ? ' — hidden from search' : ''
+      }`,
     }),
   },
 })

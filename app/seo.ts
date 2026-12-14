@@ -9,17 +9,17 @@ import {urlFor} from './sanity/image'
 export type SeoContext = {canonicalUrl?: string; indexable?: boolean}
 
 /**
- * A crop of the image at exactly this size. `fit('crop')` with the focal point
- * matters: with only a width and a height the CDN shrinks the picture to fit
+ * A crop of the image at exactly this size, framed on the Studio crop and
+ * hotspot. `fit('crop')` matters: without it the CDN shrinks the picture to fit
  * inside the box, so a square photo would come out 630 x 630 rather than the
- * 1200 x 630 the share tags promise.
+ * 1200 x 630 the share tags promise. No `.crop('focalpoint')` — that switches
+ * off the builder's hotspot maths and centres the crop instead.
  */
 function shareImageUrl(image: unknown, width: number, height: number) {
   return urlFor(image as never)
     .width(width)
     .height(height)
     .fit('crop')
-    .crop('focalpoint')
     .url()
 }
 
@@ -103,9 +103,10 @@ export function buildMeta(page?: PageDoc | null, settings?: SiteSettings, seo?: 
     if (imageAlt) tags.push({property: 'og:image:alt', content: imageAlt})
   }
 
-  // Kept out of search results when Studio says so, or when this isn't the
-  // public site at all (deploy previews, the netlify.app address, local dev).
-  if (page?.seo?.noIndex || seo?.indexable === false) {
+  // Kept out of search results when Studio says so (this page, or the whole
+  // site), or when this isn't the public site at all (deploy previews, the
+  // netlify.app address, local dev).
+  if (page?.noIndex || page?.seo?.noIndex || settings?.noIndexSite || seo?.indexable === false) {
     tags.push({name: 'robots', content: 'noindex, nofollow'})
   }
 

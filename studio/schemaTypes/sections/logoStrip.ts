@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {StarIcon} from '@sanity/icons/Star'
 
 /**
@@ -30,6 +31,7 @@ export const logoStrip = defineType({
       ],
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', logos: 'logos'},

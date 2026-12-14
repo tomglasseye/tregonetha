@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ImageIcon} from '@sanity/icons/Image'
 
 /** Full-bleed image break between sections. Inset with a 16px radius, Solterra-style. */
@@ -24,6 +25,7 @@ export const imageBanner = defineType({
     }),
     defineField({name: 'overlayText', type: 'string'}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {media: 'image', title: 'overlayText', alt: 'image.alt'},

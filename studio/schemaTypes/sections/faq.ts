@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 
 /** Accordion, e.g. the fishing and camping rules. Earns FAQ rich results. */
@@ -38,6 +39,7 @@ export const faq = defineType({
       description: 'Outputs FAQPage JSON-LD so answers can appear directly in Google.',
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', items: 'items'},

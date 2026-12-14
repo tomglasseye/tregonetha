@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ClockIcon} from '@sanity/icons/Clock'
 
 /**
@@ -54,6 +55,7 @@ export const infoList = defineType({
     }),
     defineField({name: 'buttons', type: 'array', of: [{type: 'cta'}], validation: (r) => r.max(2)}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', items: 'items'},

@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 
 /** One heading + body + image pair. The workhorse of the inner pages. */
@@ -30,6 +31,7 @@ export const textWithImage = defineType({
     }),
     defineField({name: 'buttons', type: 'array', of: [{type: 'cta'}], validation: (r) => r.max(2)}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', media: 'image', pos: 'imagePosition'},

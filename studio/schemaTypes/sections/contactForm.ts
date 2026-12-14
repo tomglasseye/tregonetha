@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
 
 /**
@@ -92,6 +93,7 @@ export const contactForm = defineType({
       initialValue: true,
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', fields: 'fields'},
