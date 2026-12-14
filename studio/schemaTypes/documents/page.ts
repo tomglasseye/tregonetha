@@ -62,9 +62,12 @@ export const page = defineType({
       type: 'array',
       group: 'content',
       description: 'Use the switch on a section to hide it from the site without deleting it.',
-      of: SECTION_TYPES.map((type) => defineArrayMember({type})),
-      // Each row gets an on/off switch; see components/SectionItem.tsx.
-      components: {item: SectionItem},
+      // Each row gets an on/off switch beside its menu; see
+      // components/SectionItem.tsx. It has to be set per member: an item
+      // component on the array field itself is never used for its rows.
+      of: SECTION_TYPES.map((type) =>
+        defineArrayMember({type, components: {item: SectionItem}}),
+      ),
       options: {insertMenu: {filter: true, groups: [
         {name: 'lead', title: 'Lead', of: ['hero', 'imageBanner', 'statement']},
         {name: 'body', title: 'Body', of: ['iconNav', 'serviceCards', 'richText', 'textWithImage', 'featureList', 'faq']},
