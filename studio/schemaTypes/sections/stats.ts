@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {BarChartIcon} from '@sanity/icons/BarChart'
 
 /** e.g. "16+ years experience" · "24/7 call-out" · "Fully insured". */
@@ -26,6 +27,7 @@ export const stats = defineType({
       ],
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {items: 'items'},

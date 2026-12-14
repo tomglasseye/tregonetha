@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {PinIcon} from '@sanity/icons/Pin'
 
 /**
@@ -24,6 +25,7 @@ export const contactDetails = defineType({
       description: 'Static map image — no third-party script, no cookie banner.',
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {prepare: () => ({title: 'Contact details', subtitle: 'From Site Settings'})},
 })

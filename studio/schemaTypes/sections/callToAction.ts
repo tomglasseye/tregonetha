@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {RocketIcon} from '@sanity/icons/Rocket'
 
 /**
@@ -38,6 +39,7 @@ export const callToAction = defineType({
       description: 'Uses the number from Site Settings.',
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', tone: 'tone'},

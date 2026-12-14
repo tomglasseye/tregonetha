@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {BlockContentIcon} from '@sanity/icons/BlockContent'
 
 export const hero = defineType({
@@ -50,6 +51,7 @@ export const hero = defineType({
     }),
     defineField({name: 'buttons', type: 'array', of: [{type: 'cta'}], validation: (r) => r.max(2)}),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', subtitle: 'standfirst', media: 'image'},

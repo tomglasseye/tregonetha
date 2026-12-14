@@ -38,9 +38,12 @@ const appearanceFragment = /* groq */ `appearance { tone, spacing, pattern, wave
 /**
  * Section expansion. Only the section types that contain references or images
  * need explicit projections; the rest come through on `...`.
+ *
+ * Sections switched off in the page builder are dropped here, so they never
+ * reach the page — nor the share-image fallback, which looks for a hero.
  */
 const sectionsFragment = /* groq */ `
-  sections[] {
+  sections[disabled != true] {
     _key,
     _type,
     ...,
@@ -154,6 +157,9 @@ const defaultSeoFragment = /* groq */ `
   }
 `
 
+/** The foot-of-page toggle, or the old one inside the SEO box. */
+const noIndexFragment = /* groq */ `"noIndex": noIndex == true || seo.noIndex == true`
+
 /* ------------------------------------------------------------------ queries */
 
 export const SITE_QUERY = defineQuery(/* groq */ `{
@@ -164,6 +170,7 @@ export const SITE_QUERY = defineQuery(/* groq */ `{
     instagramHandle, facebookUrl,
     areasServed,
     "logoUrl": logo.asset->url,
+    "noIndexSite": noIndexSite == true,
     ${defaultSeoFragment}
   },
   "navigation": *[_type == "navigation"][0] {
@@ -186,7 +193,8 @@ export const HOME_QUERY = defineQuery(/* groq */ `
     _id, _type, title, isHomepage,
     "slug": slug.current,
     ${sectionsFragment},
-    ${seoFragment}
+    ${seoFragment},
+    ${noIndexFragment}
   }
 `)
 
@@ -195,7 +203,8 @@ export const PAGE_QUERY = defineQuery(/* groq */ `
     _id, _type, title,
     "slug": slug.current,
     ${sectionsFragment},
-    ${seoFragment}
+    ${seoFragment},
+    ${noIndexFragment}
   }
 `)
 
@@ -203,7 +212,7 @@ export const PAGE_QUERY = defineQuery(/* groq */ `
 export const SLUG_QUERY = defineQuery(/* groq */ `
   *[_type == "page" && slug.current == $slug][0] {
     _id, _type, title, "slug": slug.current, isHomepage, schemaType,
-    ${sectionsFragment}, ${seoFragment}
+    ${sectionsFragment}, ${seoFragment}, ${noIndexFragment}
   }
 `)
 

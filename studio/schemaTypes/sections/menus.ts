@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 
 /**
@@ -86,6 +87,7 @@ export const menus = defineType({
       description: 'e.g. allergen information.',
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', menus: 'menus'},

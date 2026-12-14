@@ -1,16 +1,19 @@
 import {isIndexable, siteUrl} from '~/siteUrl.server'
+import {isSiteHidden} from '~/lib/siteHidden.server'
 
 /**
  * Served from a route rather than public/ so the Sitemap line always points at
  * the host actually being served — dev, a Netlify deploy preview, or production.
  */
-export function loader({request}: {request: Request}) {
+export async function loader({request}: {request: Request}) {
   const origin = siteUrl(request)
+  // Site settings can also hide the whole site, e.g. before launch.
+  const indexable = isIndexable(request) && !(await isSiteHidden())
 
   // Deploy previews, branch builds and the netlify.app address must never be
   // indexed — they would compete with the real site for the same content. Pages
   // served from those hosts also carry a noindex meta tag (see buildMeta).
-  const body = isIndexable(request)
+  const body = indexable
     ? [
         'User-agent: *',
         'Allow: /',

@@ -88,6 +88,9 @@ export function SectionRenderer({
   return (
     <>
       {sections.map((section) => {
+        // Already filtered out by the query; this guards any other data path.
+        if (section.disabled === true) return null
+
         const Component = REGISTRY[section._type as SectionType] as
           | LooseSectionComponent
           | undefined

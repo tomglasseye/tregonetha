@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ThListIcon} from '@sanity/icons/ThList'
 
 /**
@@ -58,6 +59,7 @@ export const featureList = defineType({
       ],
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', layout: 'layout', items: 'items'},

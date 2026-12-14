@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 
 /**
@@ -49,6 +50,7 @@ export const embed = defineType({
       validation: (r) => r.max(2),
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', url: 'embedUrl'},

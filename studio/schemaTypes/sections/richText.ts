@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {TextIcon} from '@sanity/icons/Text'
 
 /** Prose with headings, lists, links and pull-quotes. */
@@ -45,6 +46,7 @@ export const richText = defineType({
       },
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', body: 'body'},

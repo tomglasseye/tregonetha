@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ImageIcon} from '@sanity/icons/Image'
 
 /**
@@ -95,6 +96,7 @@ export const gallery = defineType({
       initialValue: false,
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', source: 'source', limit: 'limit', layout: 'layout'},

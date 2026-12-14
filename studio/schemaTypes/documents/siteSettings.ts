@@ -125,6 +125,15 @@ export const siteSettings = defineType({
       group: 'seo',
       description: 'Used when a page leaves its own SEO fields blank.',
     }),
+    defineField({
+      name: 'noIndexSite',
+      title: 'Hide the whole site from search engines',
+      type: 'boolean',
+      group: 'seo',
+      initialValue: false,
+      description:
+        'Every page gets a noindex tag, robots.txt blocks crawlers and the sitemap is emptied. For pre-launch or a site being retired. The netlify.app address is always hidden anyway.',
+    }),
   ],
   preview: {prepare: () => ({title: 'Site settings'})},
 })

@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {sectionDisabledField} from '../objects/sectionToggle'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {ICON_OPTIONS} from './iconNav'
 
@@ -48,6 +49,7 @@ export const serviceCards = defineType({
       ],
     }),
     defineField({name: 'appearance', type: 'sectionAppearance'}),
+    sectionDisabledField,
   ],
   preview: {
     select: {title: 'heading', cards: 'cards'},
