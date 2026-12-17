@@ -19,7 +19,7 @@ export function TextWithImage({section, settings}: {section: TextWithImageSectio
           ) : null}
           <h2 className={`u-h3 ${onDark ? 'text-cream' : 'text-lake'}`}>{heading}</h2>
           <Squiggle />
-          <Prose value={body} className={`mt-5 ${onDark ? 'text-cream/85' : 'text-ink'}`} />
+          <Prose compact value={body} className={`mt-5 ${onDark ? 'text-cream/85' : 'text-ink'}`} />
           <ButtonRow
             buttons={buttons}
             settings={settings}

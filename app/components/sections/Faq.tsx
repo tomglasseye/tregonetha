@@ -65,7 +65,7 @@ export function Faq({section}: {section: FaqSection}) {
                   </span>
                 </summary>
                 <div className="pb-6">
-                  <Prose
+                  <Prose compact
                     value={it.answer}
                     className={onDark ? 'text-cream/85' : 'text-ink'}
                   />

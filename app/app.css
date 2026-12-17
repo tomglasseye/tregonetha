@@ -382,6 +382,10 @@
     font-size: var(--text-lg);
     font-style: italic;
   }
+  /* Copy under a section or card heading: its own headings must stay smaller. */
+  .u-prose-compact :where(h2) { font-size: var(--text-xl); }
+  .u-prose-compact :where(h3) { font-size: var(--text-lg); }
+  .u-prose-compact :where(blockquote) { font-size: 1.05em; }
 }
 
 /* Icon strip: thin vertical dividers between items on wide screens. */

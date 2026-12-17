@@ -22,8 +22,7 @@ export const statement = defineType({
     defineField({
       name: 'statement',
       title: 'Statement',
-      type: 'array',
-      of: [{type: 'block', styles: [{title: 'Normal', value: 'normal'}], lists: [], marks: {decorators: [{title: 'Emphasis (italic serif)', value: 'em'}]}}],
+      type: 'prose',
       description: 'Large serif text. Italicise the phrases that should stand out.',
       validation: (r) => r.required(),
     }),

@@ -13,8 +13,7 @@ export const textWithImage = defineType({
     defineField({name: 'heading', type: 'string', validation: (r) => r.required()}),
     defineField({
       name: 'body',
-      type: 'array',
-      of: [{type: 'block', styles: [{title: 'Normal', value: 'normal'}]}],
+      type: 'prose',
     }),
     defineField({name: 'image', type: 'figure'}),
     defineField({

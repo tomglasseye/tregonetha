@@ -51,7 +51,7 @@ export function FeatureList({
               >
                 <div className={flip ? 'lg:order-2' : ''}>
                   <h3 className={`u-h4 ${headingColor}`}>{item.title}</h3>
-                  <Prose value={item.body} className={`mt-4 ${bodyColor}`} />
+                  <Prose compact value={item.body} className={`mt-4 ${bodyColor}`} />
                   {item.button?.label ? (
                     <div className="mt-6">
                       <Button cta={item.button} settings={settings} tone={tone} />
@@ -77,7 +77,7 @@ export function FeatureList({
               <p className={`font-display text-2xl ${muted}`}>{String(i + 1).padStart(2, '0')}</p>
               <hr className={`my-5 border-t ${rule}`} />
               <h3 className={`font-display text-xl ${headingColor}`}>{item.title}</h3>
-              <Prose value={item.body} className={`mt-3 text-sm ${muted}`} />
+              <Prose compact value={item.body} className={`mt-3 text-sm ${muted}`} />
             </Reveal>
           ))}
         </div>
@@ -101,7 +101,7 @@ export function FeatureList({
               />
               <div className="p-6">
                 <h3 className={`font-display text-xl ${headingColor}`}>{item.title}</h3>
-                <Prose value={item.body} className={`mt-3 text-sm ${muted}`} />
+                <Prose compact value={item.body} className={`mt-3 text-sm ${muted}`} />
                 {item.button?.label ? (
                   <div className="mt-5">
                     <Button cta={item.button} settings={settings} tone={tone} />
@@ -119,7 +119,7 @@ export function FeatureList({
             <Reveal key={item._key ?? i} className={`grid gap-4 border-b py-8 md:grid-cols-3 ${rule}`}>
               <dt className={`font-display text-xl ${headingColor}`}>{item.title}</dt>
               <dd className="md:col-span-2">
-                <Prose value={item.body} className={bodyColor} />
+                <Prose compact value={item.body} className={bodyColor} />
               </dd>
             </Reveal>
           ))}

@@ -25,7 +25,7 @@ export function Statement({section, settings}: {section: StatementSection; setti
         <div className={leadIn ? 'lg:col-span-8' : 'lg:col-span-10 lg:col-start-2'}>
           <Prose
             value={statement}
-            className={`u-h3 font-display [&_p]:mt-0 ${onDark ? 'text-cream' : 'text-lake'}`}
+            className={`u-h3 font-display [&_p]:mt-0 [&_h2]:text-[1em] [&_h3]:text-[1em] [&_blockquote]:text-[1em] ${onDark ? 'text-cream' : 'text-lake'}`}
           />
           <ButtonRow
             buttons={buttons}
