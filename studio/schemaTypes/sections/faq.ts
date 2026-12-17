@@ -22,8 +22,7 @@ export const faq = defineType({
             defineField({name: 'question', type: 'string', validation: (r) => r.required()}),
             defineField({
               name: 'answer',
-              type: 'array',
-              of: [{type: 'block'}],
+              type: 'prose',
               validation: (r) => r.required(),
             }),
           ],

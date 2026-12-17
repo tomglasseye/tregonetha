@@ -44,8 +44,7 @@ export const featureList = defineType({
             defineField({name: 'title', type: 'string', validation: (r) => r.required()}),
             defineField({
               name: 'body',
-              type: 'array',
-              of: [{type: 'block', styles: [{title: 'Normal', value: 'normal'}]}],
+              type: 'prose',
             }),
             defineField({name: 'image', type: 'figure'}),
             defineField({

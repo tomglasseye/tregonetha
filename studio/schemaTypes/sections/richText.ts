@@ -12,24 +12,7 @@ export const richText = defineType({
     defineField({name: 'heading', type: 'string'}),
     defineField({
       name: 'body',
-      type: 'array',
-      of: [
-        {
-          type: 'block',
-          styles: [
-            {title: 'Normal', value: 'normal'},
-            {title: 'Heading', value: 'h2'},
-            {title: 'Subheading', value: 'h3'},
-            {title: 'Quote', value: 'blockquote'},
-          ],
-          marks: {
-            annotations: [
-              {name: 'link', type: 'object', title: 'Link', fields: [{name: 'link', type: 'link'}]},
-            ],
-          },
-        },
-        {type: 'figure'},
-      ],
+      type: 'prose',
       validation: (r) => r.required(),
     }),
     defineField({

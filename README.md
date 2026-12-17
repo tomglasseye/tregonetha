@@ -57,6 +57,11 @@ Adding a section type is three things and no page edits:
 The registry is typed as a mapped union, so a key that does not match its component's
 props is a compile error rather than a blank section in production.
 
+There is **one text editor**, the `prose` type (`studio/schemaTypes/objects/prose.ts`).
+Any field with formatted copy uses `type: 'prose'`, projects it with `proseFragment` in
+`app/sanity/queries.ts` and renders it with `<Prose>`. Change the editor there and every
+section follows; don't define `type: 'block'` in a section.
+
 Every section carries `appearance` (tone: cream / mist / lake, spacing, wavy edge, anchor id) —
 that is how colour rhythm gets composed in Studio rather than in code.
 

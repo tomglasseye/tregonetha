@@ -21,11 +21,21 @@ const linkFragment = /* groq */ `
     kind == "internal" && defined(anchor) => "/" + coalesce(page->slug.current, "") + "#" + anchor,
     kind == "internal" => "/" + coalesce(page->slug.current, ""),
     kind == "external" => url,
-    kind == "tel"      => "tel:" + coalesce(phone, ""),
-    kind == "email"    => "mailto:" + coalesce(email, ""),
+    kind == "tel"      => "tel:" + coalesce(phone, *[_type == "siteSettings"][0].phone, ""),
+    kind == "email"    => "mailto:" + coalesce(email, *[_type == "siteSettings"][0].email, ""),
     "#"
   ),
   "needsSiteContact": kind in ["tel", "email"] && !defined(phone) && !defined(email)
+`
+
+/**
+ * The shared text editor (`prose` in the Studio). Use this for every field of
+ * that type: without it, links have no address and images have no file.
+ */
+const proseFragment = /* groq */ `
+  ...,
+  _type == "figure" => { ${imageFragment} },
+  markDefs[] { ..., _type == "link" => { link { ${linkFragment} } } }
 `
 
 const ctaFragment = /* groq */ `
@@ -52,13 +62,21 @@ const sectionsFragment = /* groq */ `
 
     _type == "hero" => { image { ${imageFragment} } },
 
-    _type == "textWithImage" => { image { ${imageFragment} } },
+    _type == "statement" => { statement[] { ${proseFragment} } },
+
+    _type == "faq" => { items[] { ..., answer[] { ${proseFragment} } } },
+
+    _type == "textWithImage" => {
+      body[] { ${proseFragment} },
+      image { ${imageFragment} }
+    },
 
     _type == "imageBanner" => { image { ${imageFragment} } },
 
     _type == "featureList" => {
       items[] {
-        _key, title, body,
+        _key, title,
+        body[] { ${proseFragment} },
         image { ${imageFragment} },
         button { ${ctaFragment} }
       }
@@ -127,13 +145,7 @@ const sectionsFragment = /* groq */ `
       }
     },
 
-    _type == "richText" => {
-      body[] {
-        ...,
-        _type == "figure" => { ${imageFragment} },
-        markDefs[] { ..., _type == "link" => { link { ${linkFragment} } } }
-      }
-    }
+    _type == "richText" => { body[] { ${proseFragment} } }
   }
 `
 

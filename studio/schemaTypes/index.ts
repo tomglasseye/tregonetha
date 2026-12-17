@@ -2,6 +2,7 @@
 import {link} from './objects/link'
 import {cta} from './objects/cta'
 import {figure} from './objects/figure'
+import {prose} from './objects/prose'
 import {seo} from './objects/seo'
 import {sectionAppearance} from './objects/sectionAppearance'
 
@@ -39,7 +40,7 @@ import {redirect} from './documents/redirect'
 import {siteSettings} from './documents/siteSettings'
 import {navigation} from './documents/navigation'
 
-export const objects = [link, cta, figure, seo, sectionAppearance]
+export const objects = [link, cta, figure, prose, seo, sectionAppearance]
 
 export const sections = [
   hero,
