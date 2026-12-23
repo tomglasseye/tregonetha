@@ -3,6 +3,7 @@ import type {Navigation, SiteSettings} from '~/types'
 import {resolveHref} from './ui/Button'
 import {formatAddress} from './sections/ContactDetails'
 import {logoSrc} from '~/lib/logo'
+import {CookieSettingsButton} from './CookieBanner'
 
 export function Footer({
   navigation,
@@ -128,6 +129,9 @@ export function Footer({
                 </Link>
               </li>
             ))}
+            <li className="empty:hidden">
+              <CookieSettingsButton className="cursor-pointer text-cream/75 hover:text-cream" />
+            </li>
             <li>
               <a
                 href="https://dawnconcept.com"

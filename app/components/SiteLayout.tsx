@@ -1,6 +1,7 @@
 import type {PageDoc, SiteData} from '~/types'
 import {Header} from './Header'
 import {Footer} from './Footer'
+import {CookieBanner} from './CookieBanner'
 import {breadcrumbJsonLd, localBusinessJsonLd, pageEntityJsonLd} from '~/seo'
 
 /**
@@ -46,6 +47,7 @@ export function SiteLayout({
       <Header navigation={site?.navigation} settings={site?.settings} />
       <main id="main">{children}</main>
       <Footer navigation={site?.navigation} settings={site?.settings} />
+      <CookieBanner navigation={site?.navigation} settings={site?.settings} />
       <JsonLd data={business} />
       <JsonLd data={breadcrumbs} />
       <JsonLd data={entity} />
