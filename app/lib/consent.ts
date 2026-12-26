@@ -46,7 +46,8 @@ export function saveConsent(choice: ConsentChoice) {
  * Inline script for <head>. For a returning visitor who has accepted, it loads
  * GTM straight away rather than waiting for React. For everyone else it loads
  * nothing and removes any Analytics cookies left from before (including those
- * set by the old WordPress site, which never asked).
+ * set by the old WordPress site, which never asked). Google Ads cookies (_gcl_*)
+ * are removed for everyone, because accepting doesn't cover advertising.
  *
  * Accepting covers visit statistics only. The advertising signals stay denied,
  * because the banner doesn't mention advertising. If Google Ads or a Meta Pixel
@@ -61,12 +62,13 @@ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_use
 w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';d.head.appendChild(j);
 };
-if(/(?:^|; )${CONSENT_COOKIE}=accepted(?:;|$)/.test(d.cookie)){w.__loadGtm();return}
+var ok=/(?:^|; )${CONSENT_COOKIE}=accepted(?:;|$)/.test(d.cookie);
 d.cookie.split('; ').forEach(function(c){
-var n=c.split('=')[0];if(!/^_ga(_|$)/.test(n))return;
+var n=c.split('=')[0];if(!/^_gcl_/.test(n)&&(ok||!/^_ga(_|$)/.test(n)))return;
 var gone=n+'=; Max-Age=0; Path=/',p=location.hostname.split('.');
 d.cookie=gone;
 for(;p.length>1;p.shift())d.cookie=gone+'; Domain='+p.join('.');
 });
+if(ok)w.__loadGtm();
 })(window,document);`
 }
